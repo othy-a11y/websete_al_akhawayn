@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زهور الساتان | Satin Flowers</title>
+    <!-- خط عربي أنيق -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <!-- أيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9102 0%, #a1ce00 50%, #eede00 100%);
+            color: #fa0075;
+            overflow-x: hidden;
+        }
+
+        /* ===== شريط التنقل ===== */
+        nav {
+            background: rgba(247, 176, 176, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .logo {
+            font-family: 'Amiri', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #c9302c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: #d4af37;
+            font-size: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a2c3a;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #c9302c;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== القسم الرئيسي (Hero) ===== */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 50px 80px;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 182, 193, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, #fff5f7 0%, #ffe8ec 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🌸';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.08;
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '🌷';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.08;
+            bottom: 10%;
+            right: 10%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .hero-content {
+            flex: 1;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 64px;
+            color: #c9302c;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #d4af37;
+            display: block;
+            font-size: 48px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #6b4a5a;
+            margin-bottom: 30px;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c9302c, #d4af37);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(201, 48, 44, 0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 48, 44, 0.4);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .flower-display {
+            font-size: 250px;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 20px 40px rgba(201, 48, 44, 0.3));
+        }
+
+        /* ===== قسم المنتجات ===== */
+        .section-title {
+            text-align: center;
+            margin: 80px 0 50px;
+            font-family: 'Amiri', serif;
+            font-size: 48px;
+            color: #c9302c;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '✿';
+            display: block;
+            color: #d4af37;
+            font-size: 32px;
+            margin-top: 10px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 80px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(62, 201, 44, 0.1);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(201, 48, 44, 0.25);
+        }
+
+        .product-image {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            background: linear-gradient(135deg, #ffe8ec, #fff5f7);
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-family: 'Amiri', serif;
+            font-size: 24px;
+            color: #32630b;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #6b4a5a;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: 700;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .order-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .order-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: white;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .order-btn.whatsapp {
+            background: #25D366;
+        }
+
+        .order-btn.email {
+            background: #87ee00;
+        }
+
+        .order-btn.facebook {
+            background: #1877F2;
+        }
+
+        .order-btn:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== قسم من نحن ===== */
+        .about {
+            background: linear-gradient(135deg, #fff5f7, #ffe8ec);
+            padding: 80px;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about p {
+            font-size: 18px;
+            line-height: 2;
+            color: #6b4a5a;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(201, 48, 44, 0.1);
+        }
+
+        .feature i {
+            font-size: 50px;
+            color: #e48100;
+            margin-bottom: 15px;
+        }
+
+        .feature h4 {
+            font-family: 'Amiri', serif;
+            font-size: 22px;
+            color: #f70c04;
+            margin-bottom: 10px;
+        }
+
+        /* ===== قسم التواصل ===== */
+        .contact {
+            padding: 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #fff5f7, #f8e1e7);
+        }
+
+        .contact-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-btn i {
+            font-size: 28px;
+        }
+
+        .contact-btn.whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+        .contact-btn.email {
+            background: linear-gradient(135deg, #54d608, #a02020);
+        }
+
+        .contact-btn.facebook {
+            background: linear-gradient(135deg, #1877F2, #0d5bbd);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ===== الفوتر ===== */
+        footer {
+            background: linear-gradient(135deg, #4a2c3a, #6b4a5a);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer .heart {
+            color: #ff6b6b;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* ===== التصميم المتجاوب ===== */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 40px 20px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero h1 span {
+                font-size: 32px;
+            }
+
+            .flower-display {
+                font-size: 150px;
+                margin-top: 30px;
+            }
+
+            .products, .about, .contact {
+                padding: 40px 20px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== شريط التنقل ===== -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-spa"></i>
+            <span>ZOHOUR AL AKHAWAYN</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#products">المنتجات</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== القسم الرئيسي ===== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>
+                زهور الساتان
+                <span>ذاخل طيات الساتان حكاية حب لا تنسى</span>
+            </h1>
+            <p>اكتشف مجموعتنا الفاخرة من الزهور المصنوعة يدوياً من أجود أنواع الساتان، هدايا خالدة تدوم للأبد وتعبّر عن أرقى مشاعر الحب والتقدير.</p>
+            <a href="#products" class="btn-primary">
+                <i class="fas fa-shopping-bag"></i> تسوق الآن
+            </a>
+        </div>
+        <div class="hero-image">
+            <div class="flower-display">🌹</div>
+        </div>
+    </section>
+
+    <!-- ===== قسم المنتجات ===== -->
+    <h2 class="section-title" id="products">مجموعتنا المميزة</h2>
+    <div class="products">
+        
+        <div class="product-card">
+            <div class="product-image">🌹</div>
+            <img src="tof/kamilya.jpeg" width="50%" height="50%" class="horizontal-center" >
+            <div class="product-info">
+                <h3>وردة الكاميلياالحمراء</h3>
+                <p>وردة فاخرة من الساتان الأحمر، رمز الحب الأبدي</p>
+                <div class="price"> 15 DH</div>
+                <div class="order-buttons">
+                    <button class="order-btn whatsapp" onclick="orderProduct('وردة ساتان حمراء', 'whatsapp')" title="اطلب عبر واتساب">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                    <button class="order-btn email" onclick="orderProduct('وردة ساتان حمراء', 'email')" title="اطلب عبر الإيميل">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    <button class="order-btn facebook" onclick="orderProduct('وردة ساتان حمراء', 'facebook')" title="اطلب عبر فيسبوك">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">🌷</div>
+            <div class="product-info">
+                <h3>باقة توليب وردية</h3>
+                <p>باقة من 5 ورود توليب ساتان ناعمة بألوان ربيعية</p>
+                <div class="price">30 dh</div>
+                <div class="order-buttons">
+                    <button class="order-btn whatsapp" onclick="orderProduct('باقة توليب وردية', 'whatsapp')">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                    <button class=الكامِيلِيَة أو الكامِيلِيَا (الاسم العلمي: Camellia) أزهار الكاميلية تكون وردية أو حمراء أو بيضاء اللون وهي زهرة لنبات شجيري ينبت في الشتاء والربيع، يعيش في الظل ولا يحتاج إلا إلى كمية قليلة من ضوء الشمس، ولكن يحتاج إلى النور كثيراً ويمكن زراعة الكاميلية بالبذور أو الغرس وكذلك يمكن قطع عقله بها براعم من ساق أحد النباتات وزراعتها من سبتمبر حتى فبراير من كل عام. تحتاج الكاميلية لتربة غنية بالمغذيات جيدة الصرف للماء."order-btn email" onclick="orderProduct('باقة توليب وردية', 'email')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    <button class="order-btn facebook" onclick="orderProduct('باقة توليب وردية', 'facebook')">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">🌸</div>
+            <div class="product-info">
+                <h3>زهرة كرز ساتان</h3>
+                <p></p>
+                  <div class="product"> 15 DH </div>
+                <div class="order-buttons">
+                    <button class="order-btn whatsapp" onclick="orderProduct('زهرة كرز ساتان', 'whatsapp')">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                    <button class="order-btn email" onclick="orderProduct('زهرة كرز ساتان', 'email')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    <button class="order-btn facebook" onclick="orderProduct('زهرة كرز ساتان', 'facebook')">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">💐</div>
+            <div class="product-info">
+                <h3>باقة العروس الملكية</h3>
+                <p>باقة فاخرة من الساتان الأبيض والذهبي, مثالية للأعراس</p>
+                <div class="price"> 100 dh </div>
+                <div class="order-buttons">
+                    <button class="order-btn whatsapp" onclick="orderProduct('باقة العروس الملكية', 'whatsapp')">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                    <button class="order-btn email" onclick="orderProduct('باقة العروس الملكية', 'email')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    <button class="order-btn facebook" onclick="orderProduct('باقة العروس الملكية', 'facebook')">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">🌺</div>
+            <div class="product-info">
+                <h3> زهرة الساتان  الاصفر </h3>
+                <p>زهرة ,مثالية  لاعياد  الميلا</p>
+                <div class="price">17 DH </div>
+                <div class="order-buttons">
+                    <button class="order-btn whatsapp" onclick="orderProduct('كركديه ساتان', 'whatsapp')">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                    <button class="order-btn email" onclick="orderProduct('كركديه ساتان', 'email')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    <button class="order-btn facebook" onclick="orderProduct('كركديه ساتان', 'facebook')">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">🏵️</div>
+            <div class="product-info">
+                <h3>صندوق ورود مختلط</h3>
+                <p>صندوق هدية يحتوي على تشكيلة من زهور الساتان ,بالاضافة الى عطر فاخر من ORIVOR مصحوبة بشكلاطلا فيريرو</p>
+               <div class="price"> 150 DH </div>
+                <div class="order-buttons">
+                    <button class="order-btn whatsapp" onclick="orderProduct('صندوق ورود مختلط', 'whatsapp')">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                    <button class="order-btn email" onclick="orderProduct('صندوق ورود مختلط', 'email')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    <button class="order-btn facebook" onclick="orderProduct('صندوق ورود مختلط', 'facebook')">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== قسم من نحن ===== -->
+    <section class="about" id="about">
+        <h2 class="section-title">لماذا زهور الساتان؟</h2>
+        <div class="about-content">
+            <p>نحن نصنع كل زهرة بعناية فائقة من أجود أنواع الساتان، لنقدم لك هدية خالدة لا تذبل ولا تتغير مع الزمن. زهورنا تحكي قصة من الجمال والأناقة، وتبقى ذكرى جميلة للأبد.</p>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-infinity"></i>
+                    <h4>تدوم للأبد</h4>
+                    <p>زهور لا تذبل، تبقى جميلة لسنوات طويلة</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <h4>صناعة يدوية</h4>
+                    <p>كل زهرة مصنوعة بحب وإتقان على يد حرفيين</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-gift"></i>
+                    <h4>تغليف فاخر</h4>
+                    <p>تغليف أنيق يليق بقيمة الهدية</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <h4>توصيل سريع</h4>
+                    <p>نوصل طلبك إلى باب منزلك بسرعة وأمان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم التواصل ===== -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">تواصل معنا</h2>
+        <p style="font-size: 18px; color: #6b4a5a;">اطلب الآن عبر الطريقة التي تناسبك!</p>
+        <div class="contact-icons">
+            <a href="https://wa.me/966500000000?text=مرحبا، أريد الاستفسار عن زهور الساتان" target="_blank" class="contact-btn whatsapp">
+                <i class="fab fa-whatsapp"></i>
+                <span>واتساب</span>
+            </a>
+            <a href="mailto:info@satinflowers.com?subject=استفسار عن زهور الساتان" class="contact-btn email">
+                <i class="fas fa-envelope"></i>
+                <span>الإيميل</span>
+            </a>
+            <a href="https://www.facebook.com/satinflowers" target="_blank" class="contact-btn facebook">
+                <i class="fab fa-facebook"></i>
+                <span>فيسبوك</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== الفوتر ===== -->
+    <footer>
+        <p>صُنع بكل <span class="heart">❤</span> لزهور الساتان</p>
+        <p>© 2026 جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        // ===== دالة الطلب عبر القنوات المختلفة =====
+        function orderProduct(productName, channel) {
+            const message = `مرحباً، أريد طلب: ${productName}`;
+            
+            if (channel === 'whatsapp') {
+                // ⚠️ غيّر الرقم إلى رقمك الحقيقي
+                const phone = '0717525215';
+                window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+            } 
+            else if (channel === 'email') {
+                // ⚠️ غيّر الإيميل إلى إيميلك الحقيقي
+                const email = 'otmanekhachiai0@gmail.com';
+                window.location.href = `mailto:${email}?subject=${encodeURIComponent('طلب: ' + productName)}&body=${encodeURIComponent(message)}`;
+            } 
+            else if (channel === 'facebook') {
+                // ⚠️ غيّر الرابط إلى صفحة الفيسبوك الخاصة بك
+                window.open('https://www.facebook.com/profile.php?id=61591118796945', '_blank');
+            }
+        }
+
+        // ===== تمرير سلس للروابط =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== تأثير ظهور البطاقات عند التمرير =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.product-card, .feature').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
